@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Tools Hub – PDF to PNG Converter</title>
+<meta name="description" content="Convert PDF files to PNG images instantly in your browser. Safe, fast, and free online PDF to PNG converter.">
+<meta name="keywords" content="PDF to PNG, convert PDF to PNG, PDF image converter, online tools hub, free PDF to PNG">
+<link rel="icon" type="image/png" href="favicon.png" />
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- pdf.js for PDF parsing -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.8.162/pdf.min.js"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+<!-- HEADER -->
+<header class="p-6 bg-blue-600 text-white shadow-lg text-center">
+  <h1 class="text-3xl font-bold"> Online Tools Hub</h1>
+</header>
+
+<!-- ADVERTISEMENT SECTION (commented) -->
+<!--
+<div class="p-4 text-center">
+  <div class="bg-gray-300 h-24 flex items-center justify-center">
+    Advertisement Space
+  </div>
+</div>
+-->
+
+<!-- PDF TO PNG HERO SECTION -->
+<section class="max-w-5xl mx-auto bg-white p-10 rounded-xl shadow-lg mt-10 text-center">
+  <h2 class="text-3xl font-bold text-blue-600 mb-4">PDF to PNG Converter</h2>
+  <p class="text-gray-700 mb-6">Upload any PDF file and convert all its pages into PNG images instantly. Fully browser-based, safe, and private.</p>
+
+  <div class="flex flex-col items-center gap-4">
+    <input type="file" id="pdfInput" accept="application/pdf" class="border p-2 rounded w-full max-w-sm mx-auto">
+    <button onclick="convertPDFtoPNG()" class="bg-gradient-to-r from-blue-600 to-blue-500 text-white px-6 py-2 rounded shadow-lg hover:from-blue-700 hover:to-blue-600 transition">Convert to PNG</button>
+    <p id="status" class="mt-2 text-gray-600"></p>
+  </div>
+</section>
+
+<!-- ADVERTISEMENT SECTION (commented) -->
+<!--
+<div class="p-4 text-center">
+  <div class="bg-gray-300 h-24 flex items-center justify-center">
+    Advertisement Space
+  </div>
+</div>
+-->
+
+<!-- OTHER TOOLS SECTION -->
+<section class="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto mt-6 md:mt-10">
+
+<h2 class="md:col-span-3 text-2xl font-bold text-gray-800 mb-4">Other tools</h2>
+  <a href="jpg-to-png.html" class="group bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition duration-300 flex flex-col items-center justify-center text-center">
+    <h3 class="text-xl font-bold mb-2 text-green-600 group-hover:text-green-700">JPG ➝ PNG</h3>
+    <button class="bg-gradient-to-r from-green-500 to-green-400 text-white px-6 py-2 rounded shadow-lg hover:from-green-600 hover:to-green-500 transition mt-2">Go to Tool</button>
+  </a>
+
+  <a href="png-to-jpg.html" class="group bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition duration-300 flex flex-col items-center justify-center text-center">
+    <h3 class="text-xl font-bold mb-2 text-purple-600 group-hover:text-purple-700">PNG ➝ JPG</h3>
+    <button class="bg-gradient-to-r from-purple-500 to-purple-400 text-white px-6 py-2 rounded shadow-lg hover:from-purple-600 hover:to-purple-500 transition mt-2">Go to Tool</button>
+  </a>
+
+  <a href="image-to-pdf.html" class="group bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition duration-300 flex flex-col items-center justify-center text-center">
+    <h3 class="text-xl font-bold mb-2 text-yellow-600 group-hover:text-yellow-700">Image ➝ PDF</h3>
+    <button class="bg-gradient-to-r from-yellow-500 to-yellow-400 text-white px-6 py-2 rounded shadow-lg hover:from-yellow-600 hover:to-yellow-500 transition mt-2">Go to Tool</button>
+  </a>
+
+  <a href="compress-image.html" class="group bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition duration-300 flex flex-col items-center justify-center text-center">
+    <h3 class="text-xl font-bold mb-2 text-orange-600 group-hover:text-orange-700">Compress Image</h3>
+    <button class="bg-gradient-to-r from-orange-500 to-orange-400 text-white px-6 py-2 rounded shadow-lg hover:from-orange-600 hover:to-orange-500 transition mt-2">Go to Tool</button>
+  </a>
+
+  <a href="image-resizer.html" class="group bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition duration-300 flex flex-col items-center justify-center text-center">
+    <h3 class="text-xl font-bold mb-2 text-red-600 group-hover:text-red-700">Image Resizer</h3>
+    <button class="bg-gradient-to-r from-red-500 to-red-400 text-white px-6 py-2 rounded shadow-lg hover:from-red-600 hover:to-red-500 transition mt-2">Go to Tool</button>
+  </a>
+
+  <a href="pdf-merge.html" class="group bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition duration-300 flex flex-col items-center justify-center text-center">
+    <h3 class="text-xl font-bold mb-2 text-indigo-600 group-hover:text-indigo-700">PDF Merge</h3>
+    <button class="bg-gradient-to-r from-indigo-500 to-indigo-400 text-white px-6 py-2 rounded shadow-lg hover:from-indigo-600 hover:to-indigo-500 transition mt-2">Go to Tool</button>
+  </a>
+
+  <a href="index.html" class="group bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition duration-300 flex flex-col items-center justify-center text-center">
+    <h3 class="text-xl font-bold mb-2 text-blue-600 group-hover:text-blue-700">Image ➝ Text</h3>
+    <button class="bg-gradient-to-r from-blue-500 to-blue-400 text-white px-6 py-2 rounded shadow-lg hover:from-blue-600 hover:to-blue-500 transition mt-2">Go to Tool</button>
+  </a>
+
+  <a href="pdf-to-text.html" class="group bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition duration-300 flex flex-col items-center justify-center text-center">
+    <h3 class="text-xl font-bold mb-2 text-teal-600 group-hover:text-teal-700">PDF ➝ Text</h3>
+    <button class="bg-gradient-to-r from-teal-500 to-teal-400 text-white px-6 py-2 rounded shadow-lg hover:from-teal-600 hover:to-teal-500 transition mt-2">Go to Tool</button>
+  </a>
+  
+  <a href="add-watermark.html" class="group bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition duration-300 flex flex-col items-center justify-center text-center">
+    <h3 class="text-xl font-bold mb-2 text-red-600 group-hover:text-red-700">Add Watermark</h3>
+    <button class="bg-gradient-to-r from-red-500 to-red-400 text-white px-6 py-2 rounded shadow-lg hover:from-red-600 hover:to-red-500 transition mt-2">Go to Tool</button>
+  </a>
+  
+
+  
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="max-w-5xl mx-auto mt-10 p-10 bg-white rounded-xl shadow-lg">
+  <h2 class="text-2xl font-bold text-gray-800 mb-4">How It Works</h2>
+  <div class="flex flex-col md:flex-row items-center gap-6">
+    <img src="2.png" alt="PDF to PNG Example" class="w-full md:w-1/2 rounded shadow">
+    <p class="text-gray-700 md:flex-1">
+      Upload your PDF file, and our converter transforms each page into a high-quality PNG image instantly. Each page is downloaded automatically. The process is fast, secure, and works entirely in your browser without uploading files to a server. Ideal for designers, students, and professionals who need individual PNG images from PDF pages.
+    </p>
+  </div>
+</section>
+
+<!-- PDF TO PNG ARTICLE -->
+<section class="max-w-5xl mx-auto mt-10 p-10 bg-white rounded-xl shadow-lg">
+  <h2 class="text-2xl font-bold text-gray-800 mb-4">PDF to PNG Converter – Detailed Guide</h2>
+  <p class="text-gray-700 mb-2">
+    Converting PDF pages into PNG images is essential for designers, educators, and businesses who need images instead of PDFs. This PDF to PNG Converter extracts each page from your PDF and converts it into a high-quality PNG file directly in your browser.
+  </p>
+  <p class="text-gray-700 mb-2">
+    Unlike traditional methods that require software installation, this tool works online in-browser. Your PDFs never leave your device, ensuring complete privacy and security. This is particularly important for confidential documents.
+  </p>
+  <p class="text-gray-700 mb-2">
+    Each page of the PDF is rendered individually into a PNG image. You can then download all pages automatically without manually saving them one by one. This saves time and effort for multi-page documents.
+  </p>
+  <p class="text-gray-700 mb-2">
+    The tool handles high-resolution PDFs with minimal quality loss. Every detail, text, and image from your PDF is preserved in the PNG output, making it ideal for presentations, reports, and digital content creation.
+  </p>
+  <p class="text-gray-700 mb-2">
+    Users can convert PDFs containing diagrams, tables, and graphics without losing clarity. Each PNG image maintains sharpness and color accuracy.
+  </p>
+  <p class="text-gray-700 mb-2">
+    The converter works with single-page and multi-page PDFs seamlessly. All pages are processed efficiently, and the download begins automatically.
+  </p>
+  <p class="text-gray-700 mb-2">
+    This tool is compatible with all modern browsers and devices, including desktops, laptops, tablets, and smartphones. No additional plugins or software are needed.
+  </p>
+  <p class="text-gray-700 mb-2">
+    Designers can use these PNGs for editing, resizing, or combining in other projects. Educators can extract visuals for presentations. Businesses can archive each page as an individual image for documentation purposes.
+  </p>
+  <p class="text-gray-700 mb-2">
+    The conversion process is fast and optimized. Even large PDFs with multiple pages are processed efficiently without freezing your browser.
+  </p>
+  <p class="text-gray-700 mb-2">
+    Privacy is guaranteed. Since everything happens in your browser, there’s no need to worry about sensitive PDFs being uploaded to unknown servers.
+  </p>
+  <p class="text-gray-700 mb-2">
+    The interface is simple and intuitive. Upload your PDF, click “Convert to PNG,” and each page downloads automatically. No extra buttons or steps are needed.
+  </p>
+  <p class="text-gray-700 mb-2">
+    The output images are ideal for web use, presentations, or sharing online. PNG format ensures lossless quality and supports transparency if needed.
+  </p>
+  <p class="text-gray-700 mb-2">
+    Users can convert multiple PDFs one by one, making it suitable for professionals and hobbyists alike. There are no limits on file size for standard PDFs.
+  </p>
+  <p class="text-gray-700 mb-2">
+    Extracted PNGs can be edited, compressed, or resized using other online tools, providing full flexibility for your workflow.
+  </p>
+  <p class="text-gray-700 mb-2">
+    Overall, this PDF to PNG converter is fast, secure, and convenient. It’s the perfect tool for anyone who needs to convert PDF pages into high-quality PNG images quickly and easily.
+  </p>
+</section>
+
+<!-- FEATURES -->
+<section class="max-w-5xl mx-auto mt-10 p-10 bg-white rounded-xl shadow-lg">
+  <h2 class="text-2xl font-bold text-gray-800 mb-6">Features</h2>
+  <div class="grid md:grid-cols-2 gap-6">
+    <div class="p-5 border rounded-lg shadow-sm hover:shadow-md transition">
+      <h3 class="font-bold mb-2 text-blue-600">Fast & Instant</h3>
+      <p>Convert PDF pages to PNG images quickly without losing quality.</p>
+    </div>
+    <div class="p-5 border rounded-lg shadow-sm hover:shadow-md transition">
+      <h3 class="font-bold mb-2 text-green-600">Privacy Friendly</h3>
+      <p>All processing happens in your browser; PDFs never leave your device.</p>
+    </div>
+    <div class="p-5 border rounded-lg shadow-sm hover:shadow-md transition">
+      <h3 class="font-bold mb-2 text-purple-600">High-Resolution Output</h3>
+      <p>Extracted PNG images retain sharpness and clarity for professional use.</p>
+    </div>
+    <div class="p-5 border rounded-lg shadow-sm hover:shadow-md transition">
+      <h3 class="font-bold mb-2 text-yellow-600">Automatic Download</h3>
+      <p>Converted images are downloaded automatically without extra clicks.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="max-w-5xl mx-auto mt-10 p-10 bg-white rounded-xl shadow-lg">
+  <h2 class="text-2xl font-bold text-gray-800 mb-6">Frequently Asked Questions</h2>
+  <div class="space-y-4">
+    <div>
+      <h3 class="font-semibold text-blue-600">Is this PDF to PNG converter free?</h3>
+      <p class="text-gray-700">Yes, it is completely free to use online.</p>
+    </div>
+    <div>
+      <h3 class="font-semibold text-blue-600">Do I need to upload my PDF to a server?</h3>
+      <p class="text-gray-700">No, all processing is done locally in your browser.</p>
+    </div>
+    <div>
+      <h3 class="font-semibold text-blue-600">Can I convert multi-page PDFs?</h3>
+      <p class="text-gray-700">Yes, all pages are converted into individual PNG images automatically.</p>
+    </div>
+    <div>
+      <h3 class="font-semibold text-blue-600">What quality will the PNG images be?</h3>
+      <p class="text-gray-700">High-resolution and sharp images are generated for all PDF pages.</p>
+    </div>
+    <div>
+      <h3 class="font-semibold text-blue-600">How do I download the converted images?</h3>
+      <p class="text-gray-700">Each page is downloaded automatically after conversion; no extra clicks required.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="p-6 bg-gray-900 text-white mt-10 text-center space-y-2">
+  <p>© 2026 Online Tools Hub. All Rights Reserved</p>
+  <div class="space-x-4">
+    <a href="about.html" class="hover:underline text-blue-400">About</a>
+    <a href="contact.html" class="hover:underline text-blue-400">Contact</a>
+    <a href="privacy.html" class="hover:underline text-blue-400">Privacy Policy</a>
+  </div>
+</footer>
+
+<!-- PDF TO PNG SCRIPT -->
+<script>
+async function convertPDFtoPNG() {
+  const pdfInput = document.getElementById("pdfInput");
+  const status = document.getElementById("status");
+
+  if (!pdfInput.files.length) {
+    alert("Please upload a PDF file");
+    return;
+  }
+
+  const file = pdfInput.files[0];
+  const fileReader = new FileReader();
+  status.innerText = "Processing PDF...";
+
+  fileReader.onload = async function() {
+    const typedarray = new Uint8Array(this.result);
+    try {
+      const pdf = await pdfjsLib.getDocument({ data: typedarray }).promise;
+
+      for (let i = 1; i <= pdf.numPages; i++) {
+        const page = await pdf.getPage(i);
+        const viewport = page.getViewport({ scale: 2 }); // high-res
+        const canvas = document.createElement("canvas");
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        const ctx = canvas.getContext("2d");
+
+        await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+
+        const pngDataUrl = canvas.toDataURL("image/png");
+        const a = document.createElement("a");
+        a.href = pngDataUrl;
+        a.download = `page_${i}.png`;
+        a.click();
+
+        status.innerText = `Processed page ${i} of ${pdf.numPages}...`;
+      }
+
+      status.innerText = "Conversion complete ✅.";
+    } catch (err) {
+      console.error(err);
+      status.innerText = "Error occurred ❌";
+    }
+  };
+
+  fileReader.readAsArrayBuffer(file);
+}
+</script>
+
+</body>
+</html>

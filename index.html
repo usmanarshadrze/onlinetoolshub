@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Tools Hub – Free Image to Text & PDF Tools</title>
+<meta name="description" content="Free online Image to Text converter (OCR) and other browser-based tools including PDF Merge, Image Compression, JPG to PNG, PNG to JPG, and more. Safe, fast, and secure.">
+<meta name="keywords" content="image to text, OCR online, free online OCR, JPG to PNG, PNG to JPG, PDF tools, image compressor, online tools hub, PDF merge, PDF to text">
+<link rel="icon" type="image/png" href="favicon.png" />
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Tesseract.js for OCR -->
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+<body class="bg-gray-100 font-sans overflow-x-hidden">
+
+
+<!-- HEADER -->
+<header class="p-6 bg-blue-600 text-white shadow-lg text-center">
+  <h1 class="text-3xl font-bold"> Online Tools Hub</h1>
+</header>
+
+<!-- ADVERTISEMENT SECTION (commented) -->
+<!--
+<div class="p-4 text-center">
+  <div class="bg-gray-300 h-24 flex items-center justify-center">
+    Advertisement Space
+  </div>
+</div>
+-->
+
+<!-- IMAGE TO TEXT CONVERTER -->
+<section class="max-w-5xl mx-auto bg-white p-4 sm:p-6 md:p-10 rounded-xl shadow-lg mt-6 md:mt-10">
+  <h2 class="text-3xl font-bold text-blue-600 mb-4">Image to Text Converter (OCR)</h2>
+  <p class="text-gray-700 mb-6">Extract text from any image safely and instantly. Works entirely in your browser, no upload required. Perfect for documents, screenshots, assignments, and more.</p>
+  
+  <div class="flex flex-col md:flex-row items-start gap-6">
+
+    <div class="flex-1">
+      <input type="file" id="imageInput" accept="image/*" class="border p-2 rounded w-full max-w-full">
+      <button onclick="extractText()" class="mt-4 bg-gradient-to-r from-blue-600 to-blue-500 text-white px-4 sm:px-6 py-2 rounded shadow-lg hover:from-blue-700 hover:to-blue-600 transition">Extract Text</button>
+      <p id="status" class="mt-2 text-gray-600"></p>
+      <div class="w-full bg-gray-200 rounded mt-2 h-2 hidden" id="progressContainer">
+        <div id="progressBar" class="bg-blue-600 h-2 rounded w-0"></div>
+      </div>
+      <button id="downloadBtn" onclick="downloadText()" class="mt-4 bg-green-600 text-white px-4 sm:px-6 py-2 rounded shadow-lg hover:bg-green-700 transition hidden">Download Text</button>
+    </div>
+    <div class="flex-1">
+      <pre id="output" class="bg-gray-50 p-4 rounded max-h-64 overflow-y-auto overflow-x-hidden break-words whitespace-pre-wrap border">
+
+</pre>
+
+    </div>
+  </div>
+</section>
+
+<!-- ADVERTISEMENT SECTION (commented) -->
+<!--
+<div class="p-4 text-center">
+  <div class="bg-gray-300 h-24 flex items-center justify-center">
+    Advertisement Space
+  </div>
+</div>
+-->
+
+<!-- OTHER TOOLS SECTION -->
+<section class="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto mt-6 md:mt-10">
+
+<h2 class="md:col-span-3 text-2xl font-bold text-gray-800 mb-4">Other tools</h2>
+
+
+  
+  <a href="jpg-to-png.html" class="group bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition duration-300 flex flex-col items-center justify-center text-center">
+    <h3 class="text-xl font-bold mb-2 text-blue-600 group-hover:text-blue-700">JPG ➝ PNG</h3>
+    <button class="bg-gradient-to-r from-blue-500 to-blue-400 text-white px-4 sm:px-6 py-2 rounded shadow-lg hover:from-blue-600 hover:to-blue-500 transition mt-2">Go to Tool</button>
+  </a>
+
+  <a href="png-to-jpg.html" class="group bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition duration-300 flex flex-col items-center justify-center text-center">
+    <h3 class="text-xl font-bold mb-2 text-green-600 group-hover:text-green-700">PNG ➝ JPG</h3>
+    <button class="bg-gradient-to-r from-green-500 to-green-400 text-white px-4 sm:px-6 py-2 rounded shadow-lg hover:from-green-600 hover:to-green-500 transition mt-2">Go to Tool</button>
+  </a>
+
+  <a href="image-to-pdf.html" class="group bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition duration-300 flex flex-col items-center justify-center text-center">
+    <h3 class="text-xl font-bold mb-2 text-purple-600 group-hover:text-purple-700">Image ➝ PDF</h3>
+    <button class="bg-gradient-to-r from-purple-500 to-purple-400 text-white px-4 sm:px-6 py-2 rounded shadow-lg hover:from-purple-600 hover:to-purple-500 transition mt-2">Go to Tool</button>
+  </a>
+
+  <a href="compress-image.html" class="group bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition duration-300 flex flex-col items-center justify-center text-center">
+    <h3 class="text-xl font-bold mb-2 text-yellow-600 group-hover:text-yellow-700">Compress Image</h3>
+    <button class="bg-gradient-to-r from-yellow-500 to-yellow-400 text-white px-4 sm:px-6 py-2 rounded shadow-lg hover:from-yellow-600 hover:to-yellow-500 transition mt-2">Go to Tool</button>
+  </a>
+
+  <a href="image-resizer.html" class="group bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition duration-300 flex flex-col items-center justify-center text-center">
+    <h3 class="text-xl font-bold mb-2 text-orange-600 group-hover:text-orange-700">Image Resizer</h3>
+    <button class="bg-gradient-to-r from-orange-500 to-orange-400 text-white px-4 sm:px-6 py-2 rounded shadow-lg hover:from-orange-600 hover:to-orange-500 transition mt-2">Go to Tool</button>
+  </a>
+
+  <a href="pdf-merge.html" class="group bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition duration-300 flex flex-col items-center justify-center text-center">
+    <h3 class="text-xl font-bold mb-2 text-indigo-600 group-hover:text-indigo-700">PDF Merge</h3>
+    <button class="bg-gradient-to-r from-indigo-500 to-indigo-400 text-white px-4 sm:px-6 py-2 rounded shadow-lg hover:from-indigo-600 hover:to-indigo-500 transition mt-2">Go to Tool</button>
+  </a>
+
+  <a href="pdf-to-text.html" class="group bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition duration-300 flex flex-col items-center justify-center text-center">
+    <h3 class="text-xl font-bold mb-2 text-teal-600 group-hover:text-teal-700">PDF ➝ Text</h3>
+    <button class="bg-gradient-to-r from-teal-500 to-teal-400 text-white px-4 sm:px-6 py-2 rounded shadow-lg hover:from-teal-600 hover:to-teal-500 transition mt-2">Go to Tool</button>
+  </a>
+
+  <a href="pdf-to-png.html" class="group bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition duration-300 flex flex-col items-center justify-center text-center">
+    <h3 class="text-xl font-bold mb-2 text-gray-700 group-hover:text-gray-900">PDF ➝ PNG</h3>
+    <button class="bg-gradient-to-r from-gray-500 to-gray-400 text-white px-4 sm:px-6 py-2 rounded shadow-lg hover:from-gray-600 hover:to-gray-500 transition mt-2">Go to Tool</button>
+  </a>
+
+  <a href="add-watermark.html" class="group bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition duration-300 flex flex-col items-center justify-center text-center">
+    <h3 class="text-xl font-bold mb-2 text-red-600 group-hover:text-red-700">Add Watermark</h3>
+    <button class="bg-gradient-to-r from-red-500 to-red-400 text-white px-4 sm:px-6 py-2 rounded shadow-lg hover:from-red-600 hover:to-red-500 transition mt-2">Go to Tool</button>
+  </a>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="max-w-5xl mx-auto mt-6 md:mt-10 p-4 sm:p-6 md:p-10 bg-white rounded-xl shadow-lg">
+  <h2 class="text-2xl font-bold text-gray-800 mb-4">How It Works</h2>
+  <div class="flex flex-col md:flex-row items-center gap-6">
+    <img src="1.png" class="w-full max-w-full md:w-1/2 rounded shadow">
+
+    <p class="text-gray-700 md:flex-1">
+      Simply upload an image containing text, and our Image to Text Converter (OCR) will instantly recognize and extract the text content.
+      The process happens entirely in your browser, ensuring your data remains private and secure. No uploads to a server are needed, making it fast and reliable for personal or professional use.
+    </p>
+  </div>
+</section>
+<!-- IMAGE TO TEXT ARTICLE -->
+<section class="max-w-5xl mx-auto mt-6 md:mt-10 p-4 sm:p-6 md:p-10 bg-white rounded-xl shadow-lg">
+  <h2 class="text-2xl font-bold text-gray-800 mb-4">Image to Text Converter – Detailed Guide</h2>
+  <p class="text-gray-700 mb-2">
+    In today’s digital era, images are everywhere – from scanned documents to screenshots, photos, and assignments. Extracting text from these images manually can be tedious and time-consuming. Our Image to Text Converter simplifies this process by automatically recognizing text from any image quickly and accurately.
+  </p>
+  <p class="text-gray-700 mb-2">
+    The OCR (Optical Character Recognition) engine works entirely in your browser, which means your images never leave your device. This ensures privacy and security, making it suitable for sensitive documents and personal notes.
+  </p>
+  <p class="text-gray-700 mb-2">
+    The tool supports multiple languages, including English, Arabic, Spanish, and more. Whether you are working with assignments, reports, invoices, or handwritten notes, the OCR engine can detect and convert the text reliably.
+  </p>
+  <p class="text-gray-700 mb-2">
+    Uploading your image is simple: select a file from your device and click “Convert to Text.” The conversion starts instantly, and you can download the extracted text immediately without any previews or extra steps.
+  </p>
+  <p class="text-gray-700 mb-2">
+    This browser-based approach saves time and storage space. You don’t need any software installation or plugins. The process works on all modern browsers and devices, including desktops, laptops, tablets, and mobile phones.
+  </p>
+  <p class="text-gray-700 mb-2">
+    The OCR engine is capable of recognizing text from various image types – scanned documents, screenshots, digital photos, and even handwritten notes. It accurately detects fonts, numbers, and special characters, making it ideal for professional and academic work.
+  </p>
+  <p class="text-gray-700 mb-2">
+    Large images are handled efficiently without losing quality. Whether you have a high-resolution photo or a scanned page, the tool compresses, reads, and extracts text quickly.
+  </p>
+  <p class="text-gray-700 mb-2">
+    This tool is ideal for students who need to extract text from lecture notes, textbooks, or assignments. It saves hours of typing and ensures accuracy in converting content into editable text.
+  </p>
+  <p class="text-gray-700 mb-2">
+    For businesses, this tool can convert invoices, receipts, and other documents into text for record-keeping or further processing. It increases efficiency and eliminates manual data entry.
+  </p>
+  <p class="text-gray-700 mb-2">
+    The extracted text can be used immediately for editing, sharing, or archiving. Since the tool works offline in the browser, all content remains secure.
+  </p>
+  <p class="text-gray-700 mb-2">
+    Users can extract text from multiple images quickly by repeating the process. The speed and convenience make it suitable for high-volume workflows.
+  </p>
+  <p class="text-gray-700 mb-2">
+    The interface is designed to be intuitive and responsive. Simply upload your file, click the convert button, and download the text. No extra settings or options are required.
+  </p>
+  <p class="text-gray-700 mb-2">
+    This tool also supports various image formats, including JPG, PNG, and JPEG, making it compatible with most devices and sources.
+  </p>
+  <p class="text-gray-700 mb-2">
+    Advanced OCR technology ensures high accuracy, even with low-quality images or screenshots. It can detect multiple columns, line breaks, and paragraph structures for easy editing.
+  </p>
+  <p class="text-gray-700 mb-2">
+    The tool is free to use without any hidden costs. You can process as many images as you need without limitations.
+  </p>
+  <p class="text-gray-700 mb-2">
+    Its browser-based design ensures that it works quickly, without relying on external servers. This reduces latency and speeds up the text extraction process.
+  </p>
+  <p class="text-gray-700 mb-2">
+    Overall, this Image to Text Converter combines speed, privacy, and high accuracy. It is perfect for students, professionals, and anyone needing to convert images into editable text efficiently.
+  </p>
+  <p class="text-gray-700 mb-2">
+    With this tool, you no longer have to manually type text from images. Simply upload, convert, and download – saving time, improving productivity, and maintaining data privacy.
+  </p>
+</section>
+
+
+<!-- FEATURES -->
+<section class="max-w-5xl mx-auto mt-6 md:mt-10 p-4 sm:p-6 md:p-10 bg-white rounded-xl shadow-lg">
+  <h2 class="text-2xl font-bold text-gray-800 mb-6">Features</h2>
+  <div class="grid md:grid-cols-2 gap-6">
+    <div class="p-5 border rounded-lg shadow-sm hover:shadow-md transition">
+      <h3 class="font-bold mb-2 text-blue-600">Fast & Efficient</h3>
+      <p>Extract text from images in seconds without compromising accuracy. Perfect for handling large documents quickly.</p>
+    </div>
+    <div class="p-5 border rounded-lg shadow-sm hover:shadow-md transition">
+      <h3 class="font-bold mb-2 text-green-600">Privacy Friendly</h3>
+      <p>All processing is done locally in your browser, so your images and data never leave your device.</p>
+    </div>
+    
+    <div class="p-5 border rounded-lg shadow-sm hover:shadow-md transition">
+      <h3 class="font-bold mb-2 text-yellow-600">Easy Export</h3>
+      <p>Copy text or download it as a .txt file for editing, sharing, or archiving.</p>
+    </div>
+    <div class="p-5 border rounded-lg shadow-sm hover:shadow-md transition">
+      <h3 class="font-bold mb-2 text-red-600">Browser-Based</h3>
+      <p>No software installation required. Works on all modern browsers and devices instantly.</p>
+    </div>
+    <div class="p-5 border rounded-lg shadow-sm hover:shadow-md transition">
+      <h3 class="font-bold mb-2 text-indigo-600">Supports Images & Screenshots</h3>
+      <p>Works with JPG, PNG, and even screenshots captured from websites or documents.</p>
+    </div>
+    <div class="p-5 border rounded-lg shadow-sm hover:shadow-md transition">
+      <h3 class="font-bold mb-2 text-teal-600">High Accuracy</h3>
+      <p>Advanced OCR engine detects fonts, numbers, and special characters reliably.</p>
+    </div>
+    <div class="p-5 border rounded-lg shadow-sm hover:shadow-md transition">
+      <h3 class="font-bold mb-2 text-pink-600">Free & Safe</h3>
+      <p>Completely free to use and safe. No data is sent to servers, ensuring your privacy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="max-w-5xl mx-auto mt-6 md:mt-10 p-4 sm:p-6 md:p-10 bg-white rounded-xl shadow-lg">
+  <h2 class="text-2xl font-bold text-gray-800 mb-6">Frequently Asked Questions</h2>
+  <div class="space-y-4">
+    <div>
+      <h3 class="font-semibold text-blue-600">Is this OCR tool free?</h3>
+      <p class="text-gray-700">Yes, it works entirely in your browser with no cost.</p>
+    </div>
+    <div>
+      <h3 class="font-semibold text-blue-600">Do I need to upload my images to a server?</h3>
+      <p class="text-gray-700">No. All processing happens in-browser, so your images remain private.</p>
+    </div>
+    <div>
+      <h3 class="font-semibold text-blue-600">Which file formats are supported?</h3>
+      <p class="text-gray-700">Supports JPG, JPEG, PNG, and other common image formats.</p>
+    </div>
+    <div>
+      <h3 class="font-semibold text-blue-600">Can I extract text in multiple languages?</h3>
+      <p class="text-gray-700">Yes. The OCR engine supports multiple languages.</p>
+    </div>
+    <div>
+      <h3 class="font-semibold text-blue-600">Can I download the extracted text?</h3>
+      <p class="text-gray-700">Yes, you can copy it or download it as a .txt file.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<!-- WHY CHOOSE US -->
+<section class="max-w-5xl mx-auto mt-6 md:mt-10 p-4 sm:p-6 md:p-10 bg-white rounded-xl shadow-lg">
+  <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Why Choose Us?</h2>
+  <ul class="list-disc list-inside space-y-3 text-gray-800">
+    <li>100% Free & Easy to Use</li>
+    <li>No Registration Required</li>
+    <li>Fast Browser-Based Processing</li>
+    <li>Secure & Privacy Friendly</li>
+    <li>Works on Mobile & Desktop</li>
+    <li>Instant Text Extraction</li>
+  </ul>
+</section>
+
+
+
+<!-- FOOTER -->
+<footer class="p-6 bg-gray-900 text-white mt-6 md:mt-10 text-center space-y-2">
+  <p>© 2026 Online Tools Hub. All Rights Reserved</p>
+  <div class="space-x-4">
+    <a href="about.html" class="hover:underline text-blue-400">About</a>
+    <a href="contact.html" class="hover:underline text-blue-400">Contact</a>
+    <a href="privacy.html" class="hover:underline text-blue-400">Privacy Policy</a>
+  </div>
+</footer>
+
+<!-- OCR SCRIPT -->
+<script>
+async function extractText() {
+  const imageInput = document.getElementById("imageInput");
+  const output = document.getElementById("output");
+  const status = document.getElementById("status");
+  const progressBar = document.getElementById("progressBar");
+  const progressContainer = document.getElementById("progressContainer");
+  const downloadBtn = document.getElementById("downloadBtn");
+
+  if (!imageInput.files.length) {
+    alert("Please upload an image");
+    return;
+  }
+
+  const file = imageInput.files[0];
+  status.innerText = "Processing image...";
+  progressBar.style.width = "0%";
+  progressContainer.classList.remove("hidden");
+  downloadBtn.classList.add("hidden");
+
+  try {
+    const result = await Tesseract.recognize(file, "eng", {
+      logger: m => {
+        progressBar.style.width = Math.round(m.progress * 100) + "%";
+        status.innerText = `Progress: ${Math.round(m.progress * 100)}%`;
+      }
+    });
+
+    output.textContent = result.data.text || "No text detected.";
+    status.innerText = "Text extraction complete ✅";
+    downloadBtn.classList.remove("hidden");
+  } catch (err) {
+    status.innerText = "Error occurred ❌";
+    console.error(err);
+  }
+}
+
+function downloadText() {
+  const text = document.getElementById("output").textContent;
+  if (!text) return alert("No text to download!");
+  const blob = new Blob([text], { type: "text/plain" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "extracted_text.txt";
+  a.click();
+}
+</script>
+
+</body>
+</html>
+) 

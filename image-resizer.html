@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Tools Hub – Image Resizer</title>
+<meta name="description" content="Resize images instantly in your browser. Free, fast, and secure online Image Resizer tool.">
+<meta name="keywords" content="Image Resizer, resize image, online image resize, free image resizer, online tools hub">
+<link rel="icon" type="image/png" href="favicon.png" />
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+<!-- HEADER -->
+<header class="p-6 bg-blue-600 text-white shadow-lg text-center">
+  <h1 class="text-3xl font-bold">Online Tools Hub</h1>
+</header>
+
+<!-- ADVERTISEMENT SECTION (commented) -->
+<!--
+<div class="p-4 text-center">
+  <div class="bg-gray-300 h-24 flex items-center justify-center">
+    Advertisement Space
+  </div>
+</div>
+-->
+
+<!-- IMAGE RESIZER SECTION -->
+<section class="max-w-5xl mx-auto bg-white p-10 rounded-xl shadow-lg mt-10 text-center">
+  <h2 class="text-3xl font-bold text-red-600 mb-4">Image Resizer</h2>
+  <p class="text-gray-700 mb-6">Resize your images to custom dimensions instantly in your browser. Fully private, fast, and easy to use.</p>
+
+  <div class="flex flex-col items-center gap-4">
+    <input type="file" id="imageInput" accept="image/*" class="border p-2 rounded w-full max-w-sm mx-auto">
+    <div class="flex gap-2 mt-2">
+      <input type="number" id="widthInput" placeholder="Width (px)" class="border p-2 rounded w-32">
+      <input type="number" id="heightInput" placeholder="Height (px)" class="border p-2 rounded w-32">
+    </div>
+    <button onclick="resizeImage()" class="bg-gradient-to-r from-red-500 to-red-400 text-white px-6 py-2 rounded shadow-lg hover:from-red-600 hover:to-red-500 transition">Resize Image</button>
+    <p id="status" class="mt-2 text-gray-600"></p>
+    <button id="downloadBtn" onclick="downloadResizedImage()" class="bg-green-600 text-white px-6 py-2 rounded shadow-lg hover:bg-green-700 transition hidden">Download Resized Image</button>
+  </div>
+</section>
+
+<!-- ADVERTISEMENT SECTION (commented) -->
+<!--
+<div class="p-4 text-center">
+  <div class="bg-gray-300 h-24 flex items-center justify-center">
+    Advertisement Space
+  </div>
+</div>
+-->
+
+<!-- OTHER TOOLS SECTION -->
+<section class="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto mt-6 md:mt-10">
+
+<h2 class="md:col-span-3 text-2xl font-bold text-gray-800 mb-4">Other tools</h2>
+  <a href="index.html" class="group bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition duration-300 flex flex-col items-center justify-center text-center">
+    <h3 class="text-xl font-bold mb-2 text-blue-600 group-hover:text-blue-700">Image to Text</h3>
+    <button class="bg-gradient-to-r from-blue-500 to-blue-400 text-white px-6 py-2 rounded shadow-lg hover:from-blue-600 hover:to-blue-500 transition mt-2">Go to Tool</button>
+  </a>
+
+  <a href="jpg-to-png.html" class="group bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition duration-300 flex flex-col items-center justify-center text-center">
+    <h3 class="text-xl font-bold mb-2 text-green-600 group-hover:text-green-700">JPG ➝ PNG</h3>
+    <button class="bg-gradient-to-r from-green-500 to-green-400 text-white px-6 py-2 rounded shadow-lg hover:from-green-600 hover:to-green-500 transition mt-2">Go to Tool</button>
+  </a>
+
+  <a href="png-to-jpg.html" class="group bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition duration-300 flex flex-col items-center justify-center text-center">
+    <h3 class="text-xl font-bold mb-2 text-purple-600 group-hover:text-purple-700">PNG ➝ JPG</h3>
+    <button class="bg-gradient-to-r from-purple-500 to-purple-400 text-white px-6 py-2 rounded shadow-lg hover:from-purple-600 hover:to-purple-500 transition mt-2">Go to Tool</button>
+  </a>
+
+  <a href="image-to-pdf.html" class="group bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition duration-300 flex flex-col items-center justify-center text-center">
+    <h3 class="text-xl font-bold mb-2 text-yellow-600 group-hover:text-yellow-700">Image ➝ PDF</h3>
+    <button class="bg-gradient-to-r from-yellow-500 to-yellow-400 text-white px-6 py-2 rounded shadow-lg hover:from-yellow-600 hover:to-yellow-500 transition mt-2">Go to Tool</button>
+  </a>
+
+  <a href="compress-image.html" class="group bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition duration-300 flex flex-col items-center justify-center text-center">
+    <h3 class="text-xl font-bold mb-2 text-orange-600 group-hover:text-orange-700">Compress Image</h3>
+    <button class="bg-gradient-to-r from-orange-500 to-orange-400 text-white px-6 py-2 rounded shadow-lg hover:from-orange-600 hover:to-orange-500 transition mt-2">Go to Tool</button>
+  </a>
+
+  <a href="add-watermark.html" class="group bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition duration-300 flex flex-col items-center justify-center text-center">
+    <h3 class="text-xl font-bold mb-2 text-red-600 group-hover:text-red-700">Add Watermark</h3>
+    <button class="bg-gradient-to-r from-red-500 to-red-400 text-white px-4 sm:px-6 py-2 rounded shadow-lg hover:from-red-600 hover:to-red-500 transition mt-2">Go to Tool</button>
+  </a>
+
+  <a href="pdf-merge.html" class="group bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition duration-300 flex flex-col items-center justify-center text-center">
+    <h3 class="text-xl font-bold mb-2 text-indigo-600 group-hover:text-indigo-700">PDF Merge</h3>
+    <button class="bg-gradient-to-r from-indigo-500 to-indigo-400 text-white px-6 py-2 rounded shadow-lg hover:from-indigo-600 hover:to-indigo-500 transition mt-2">Go to Tool</button>
+  </a>
+
+  <a href="pdf-to-text.html" class="group bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition duration-300 flex flex-col items-center justify-center text-center">
+    <h3 class="text-xl font-bold mb-2 text-teal-600 group-hover:text-teal-700">PDF ➝ Text</h3>
+    <button class="bg-gradient-to-r from-teal-500 to-teal-400 text-white px-6 py-2 rounded shadow-lg hover:from-teal-600 hover:to-teal-500 transition mt-2">Go to Tool</button>
+  </a>
+
+  <a href="pdf-to-png.html" class="group bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition duration-300 flex flex-col items-center justify-center text-center">
+    <h3 class="text-xl font-bold mb-2 text-gray-700 group-hover:text-gray-900">PDF ➝ PNG</h3>
+    <button class="bg-gradient-to-r from-gray-500 to-gray-400 text-white px-6 py-2 rounded shadow-lg hover:from-gray-600 hover:to-gray-500 transition mt-2">Go to Tool</button>
+  </a>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="max-w-5xl mx-auto mt-10 p-10 bg-white rounded-xl shadow-lg">
+  <h2 class="text-2xl font-bold text-gray-800 mb-4">How It Works</h2>
+  <div class="flex flex-col md:flex-row items-center gap-6">
+    <img src="4.png" alt="Image Resizer Example" class="w-full md:w-1/2 rounded shadow">
+    <p class="text-gray-700 md:flex-1">
+      Upload an image, enter the desired width and height, and click "Resize Image." The tool processes the image locally in your browser and generates the resized image instantly. You can then download it immediately without any server upload.
+    </p>
+  </div>
+</section>
+
+<!-- IMAGE RESIZER ARTICLE -->
+<section class="max-w-5xl mx-auto mt-10 p-10 bg-white rounded-xl shadow-lg">
+  <h2 class="text-2xl font-bold text-gray-800 mb-4">Image Resizer – Complete Guide</h2>
+  <p class="text-gray-700 mb-2">
+    Our Image Resizer tool allows you to adjust the dimensions of your images quickly and efficiently. Everything happens locally in the browser, so your images remain private.
+  </p>
+  <p class="text-gray-700 mb-2">
+    You can resize JPG, PNG, and other common image formats. The aspect ratio can be preserved, or you can set custom width and height to fit your needs.
+  </p>
+  <p class="text-gray-700 mb-2">
+    Resizing images is useful for websites, social media, email attachments, or reducing file size while maintaining quality.
+  </p>
+  <p class="text-gray-700 mb-2">
+    The interface is simple: select your image, input width and height, click "Resize Image," and download instantly. No installation or technical knowledge required.
+  </p>
+  <p class="text-gray-700 mb-2">
+    Perfect for students, designers, photographers, or anyone who needs resized images fast and efficiently.
+  </p>
+</section>
+
+<!-- FEATURES -->
+<section class="max-w-5xl mx-auto mt-10 p-10 bg-white rounded-xl shadow-lg">
+  <h2 class="text-2xl font-bold text-gray-800 mb-6">Features</h2>
+  <div class="grid md:grid-cols-2 gap-6">
+    <div class="p-5 border rounded-lg shadow-sm hover:shadow-md transition">
+      <h3 class="font-bold mb-2 text-red-600">Fast & Reliable</h3>
+      <p>Resize images instantly without losing quality.</p>
+    </div>
+    <div class="p-5 border rounded-lg shadow-sm hover:shadow-md transition">
+      <h3 class="font-bold mb-2 text-blue-600">Privacy Friendly</h3>
+      <p>All processing happens locally in your browser; your images never leave your device.</p>
+    </div>
+    <div class="p-5 border rounded-lg shadow-sm hover:shadow-md transition">
+      <h3 class="font-bold mb-2 text-green-600">Custom Dimensions</h3>
+      <p>Set your preferred width and height to resize images.</p>
+    </div>
+    <div class="p-5 border rounded-lg shadow-sm hover:shadow-md transition">
+      <h3 class="font-bold mb-2 text-yellow-600">Easy Download</h3>
+      <p>Download the resized image instantly with one click.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="max-w-5xl mx-auto mt-10 p-10 bg-white rounded-xl shadow-lg">
+  <h2 class="text-2xl font-bold text-gray-800 mb-6">Frequently Asked Questions</h2>
+  <div class="space-y-4">
+    <div>
+      <h3 class="font-semibold text-red-600">Is this Image Resizer free?</h3>
+      <p class="text-gray-700">Yes, it is completely free with no hidden charges.</p>
+    </div>
+    <div>
+      <h3 class="font-semibold text-red-600">Do I need to upload my images online?</h3>
+      <p class="text-gray-700">No, all resizing happens locally in your browser. Your images remain private.</p>
+    </div>
+    <div>
+      <h3 class="font-semibold text-red-600">Which image formats are supported?</h3>
+      <p class="text-gray-700">JPG, PNG, and most common image formats are supported.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="p-6 bg-gray-900 text-white mt-10 text-center space-y-2">
+  <p>© 2026 Online Tools Hub. All Rights Reserved</p>
+  <div class="space-x-4">
+    <a href="about.html" class="hover:underline text-blue-400">About</a>
+    <a href="contact.html" class="hover:underline text-blue-400">Contact</a>
+    <a href="privacy.html" class="hover:underline text-blue-400">Privacy Policy</a>
+  </div>
+</footer>
+
+<!-- IMAGE RESIZER SCRIPT -->
+<script>
+let resizedDataURL = '';
+
+function resizeImage() {
+  const file = document.getElementById("imageInput").files[0];
+  const widthInput = document.getElementById("widthInput").value;
+  const heightInput = document.getElementById("heightInput").value;
+  const status = document.getElementById("status");
+  const downloadBtn = document.getElementById("downloadBtn");
+
+  if (!file) return alert("Please select an image!");
+  if (!widthInput || !heightInput) return alert("Please enter width and height!");
+
+  status.innerText = "Resizing image...";
+  downloadBtn.classList.add("hidden");
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = new Image();
+    img.src = e.target.result;
+
+    img.onload = function() {
+      const canvas = document.createElement("canvas");
+      canvas.width = parseInt(widthInput);
+      canvas.height = parseInt(heightInput);
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+      resizedDataURL = canvas.toDataURL(file.type, 0.9);
+      status.innerText = "Image resized ✅";
+      downloadBtn.classList.remove("hidden");
+    };
+  };
+  reader.readAsDataURL(file);
+}
+
+function downloadResizedImage() {
+  if (!resizedDataURL) return;
+  const a = document.createElement("a");
+  a.href = resizedDataURL;
+  a.download = "resized_image.jpg";
+  a.click();
+}
+</script>
+
+</body>
+</html>

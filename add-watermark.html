@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Online Tools Hub – Add Watermark to PDF</title>
+
+<meta name="description" content="Add text watermark to PDF files instantly in your browser. Secure, fast, and free PDF watermark tool.">
+<meta name="keywords" content="Add watermark to PDF, PDF watermark online, free PDF watermark">
+
+<link rel="icon" type="image/png" href="favicon.png" />
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- pdf-lib -->
+<script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+</head>
+
+<body class="bg-gray-100 font-sans">
+
+<!-- HEADER -->
+<header class="p-6 bg-blue-600 text-white shadow-lg text-center">
+  <h1 class="text-3xl font-bold"> Online Tools Hub</h1>
+</header>
+
+<!-- ADVERTISEMENT SECTION (commented) -->
+<!--
+<div class="p-4 text-center">
+  <div class="bg-gray-300 h-24 flex items-center justify-center">
+    Advertisement Space
+  </div>
+</div>
+-->
+
+<!-- HERO -->
+<section class="max-w-5xl mx-auto bg-white p-10 rounded-xl shadow-lg mt-10 text-center">
+  <h2 class="text-3xl font-bold text-blue-600 mb-4">Add Watermark to PDF</h2>
+  <p class="text-gray-700 mb-6">
+    Upload your PDF file and add a custom text watermark instantly.
+    All processing happens inside your browser for complete privacy.
+  </p>
+
+  <div class="flex flex-col items-center gap-4">
+    <input type="file" id="pdfInput" accept="application/pdf"
+      class="border p-2 rounded w-full max-w-sm">
+
+    <input type="text" id="watermarkText" placeholder="Enter watermark text"
+      class="border p-2 rounded w-full max-w-sm">
+
+    <button onclick="addWatermark()"
+      class="bg-gradient-to-r from-blue-600 to-blue-500 text-white px-6 py-2 rounded shadow-lg hover:from-blue-700 hover:to-blue-600 transition">
+      Add Watermark
+    </button>
+
+    <p id="status" class="mt-2 text-gray-600"></p>
+  </div>
+</section>
+
+<!-- ADVERTISEMENT SECTION (commented) -->
+<!--
+<div class="p-4 text-center">
+  <div class="bg-gray-300 h-24 flex items-center justify-center">
+    Advertisement Space
+  </div>
+</div>
+-->
+
+<!-- OTHER TOOLS (EXACT SAME COUNT & STYLE) -->
+<section class="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto mt-6 md:mt-10">
+<h2 class="md:col-span-3 text-2xl font-bold text-gray-800 mb-4">Other tools</h2>
+
+<a href="jpg-to-png.html" class="group bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition text-center">
+<h3 class="text-xl font-bold text-green-600">JPG ➝ PNG</h3>
+<button class="mt-2 bg-green-500 text-white px-6 py-2 rounded">Go to Tool</button>
+</a>
+
+<a href="png-to-jpg.html" class="group bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition text-center">
+<h3 class="text-xl font-bold text-purple-600">PNG ➝ JPG</h3>
+<button class="mt-2 bg-purple-500 text-white px-6 py-2 rounded">Go to Tool</button>
+</a>
+
+<a href="image-to-pdf.html" class="group bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition text-center">
+<h3 class="text-xl font-bold text-yellow-600">Image ➝ PDF</h3>
+<button class="mt-2 bg-yellow-500 text-white px-6 py-2 rounded">Go to Tool</button>
+</a>
+
+<a href="compress-image.html" class="group bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition text-center">
+<h3 class="text-xl font-bold text-orange-600">Compress Image</h3>
+<button class="mt-2 bg-orange-500 text-white px-6 py-2 rounded">Go to Tool</button>
+</a>
+
+<a href="image-resizer.html" class="group bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition text-center">
+<h3 class="text-xl font-bold text-red-600">Image Resizer</h3>
+<button class="mt-2 bg-red-500 text-white px-6 py-2 rounded">Go to Tool</button>
+</a>
+
+<a href="pdf-merge.html" class="group bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition text-center">
+<h3 class="text-xl font-bold text-indigo-600">PDF Merge</h3>
+<button class="mt-2 bg-indigo-500 text-white px-6 py-2 rounded">Go to Tool</button>
+</a>
+
+<a href="index.html" class="group bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition text-center">
+<h3 class="text-xl font-bold text-blue-600">Image ➝ Text</h3>
+<button class="mt-2 bg-blue-500 text-white px-6 py-2 rounded">Go to Tool</button>
+</a>
+
+<a href="pdf-to-png.html" class="group bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition text-center">
+<h3 class="text-xl font-bold text-gray-700">PDF ➝ PNG</h3>
+<button class="mt-2 bg-gray-500 text-white px-6 py-2 rounded">Go to Tool</button>
+</a>
+
+<a href="pdf-to-text.html" class="group bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition text-center">
+<h3 class="text-xl font-bold text-blue-600">PDF ➝ Text</h3>
+<button class="mt-2 bg-blue-500 text-white px-6 py-2 rounded">Go to Tool</button>
+</a>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="max-w-5xl mx-auto mt-10 p-10 bg-white rounded-xl shadow-lg">
+<h2 class="text-2xl font-bold mb-4">How It Works</h2>
+<p class="text-gray-700">
+Upload your PDF, enter watermark text, and our tool automatically adds a
+semi-transparent watermark to every page. Your file never leaves your device.
+</p>
+</section>
+
+<!-- LONG ARTICLE -->
+<section class="max-w-5xl mx-auto mt-10 p-10 bg-white rounded-xl shadow-lg">
+<h2 class="text-2xl font-bold mb-4">Add Watermark to PDF – Detailed Guide</h2>
+
+<p class="text-gray-700 mb-2">PDF watermarking is essential for protecting documents, branding files, and preventing unauthorized usage.</p>
+<p class="text-gray-700 mb-2">This tool allows you to add a professional text watermark without installing any software.</p>
+<p class="text-gray-700 mb-2">All processing happens locally in your browser, ensuring full privacy.</p>
+<p class="text-gray-700 mb-2">Watermarks can be used for copyright protection, draft labels, or confidential notices.</p>
+<p class="text-gray-700 mb-2">The watermark is applied consistently across all pages.</p>
+<p class="text-gray-700 mb-2">Supports both single and multi-page PDFs.</p>
+<p class="text-gray-700 mb-2">Simple three-step process: upload, watermark, download.</p>
+<p class="text-gray-700 mb-2">Ideal for students, professionals, and businesses.</p>
+</section>
+
+<!-- FEATURES -->
+<section class="max-w-5xl mx-auto mt-10 p-10 bg-white rounded-xl shadow-lg">
+<h2 class="text-2xl font-bold mb-6">Features</h2>
+
+<div class="grid md:grid-cols-2 gap-6">
+<div class="p-5 border rounded-lg">
+<h3 class="font-bold text-blue-600 mb-2">Fast & Secure</h3>
+<p>Instant watermarking without uploads.</p>
+</div>
+
+<div class="p-5 border rounded-lg">
+<h3 class="font-bold text-green-600 mb-2">Privacy Friendly</h3>
+<p>Runs entirely in your browser.</p>
+</div>
+
+<div class="p-5 border rounded-lg">
+<h3 class="font-bold text-purple-600 mb-2">Multi-Page Support</h3>
+<p>Automatically watermarks all pages.</p>
+</div>
+
+<div class="p-5 border rounded-lg">
+<h3 class="font-bold text-yellow-600 mb-2">Free to Use</h3>
+<p>No registration required.</p>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section class="max-w-5xl mx-auto mt-10 p-10 bg-white rounded-xl shadow-lg">
+<h2 class="text-2xl font-bold mb-6">Frequently Asked Questions</h2>
+
+<div class="space-y-4">
+<div>
+<h3 class="font-semibold text-blue-600">Is this tool free?</h3>
+<p>Yes, completely free.</p>
+</div>
+
+<div>
+<h3 class="font-semibold text-blue-600">Are my files uploaded?</h3>
+<p>No, everything runs locally.</p>
+</div>
+
+<div>
+<h3 class="font-semibold text-blue-600">Does it support multi-page PDFs?</h3>
+<p>Yes, all pages are watermarked.</p>
+</div>
+
+<div>
+<h3 class="font-semibold text-blue-600">Can watermark be removed?</h3>
+<p>No, it becomes part of the PDF.</p>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="p-6 bg-gray-900 text-white mt-10 text-center space-y-2">
+<p>© 2026 Online Tools Hub. All Rights Reserved</p>
+<div class="space-x-4">
+<a href="about.html" class="hover:underline text-blue-400">About</a>
+<a href="contact.html" class="hover:underline text-blue-400">Contact</a>
+<a href="privacy.html" class="hover:underline text-blue-400">Privacy Policy</a>
+</div>
+</footer>
+
+<script>
+async function addWatermark() {
+  const pdfInput = document.getElementById("pdfInput");
+  const text = document.getElementById("watermarkText").value;
+  const status = document.getElementById("status");
+
+  if (!pdfInput.files.length || !text.trim()) {
+    alert("Please upload PDF and enter watermark text");
+    return;
+  }
+
+  status.innerText = "Processing PDF...";
+
+  const bytes = await pdfInput.files[0].arrayBuffer();
+  const pdfDoc = await PDFLib.PDFDocument.load(bytes);
+  const font = await pdfDoc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+
+  const fontSize = 60; // increase/decrease if needed
+
+  pdfDoc.getPages().forEach(page => {
+    const { width, height } = page.getSize();
+
+    // 🔴 ACTUAL TEXT WIDTH (THIS FIXES CENTER ISSUE)
+    const textWidth = font.widthOfTextAtSize(text, fontSize);
+
+    page.drawText(text, {
+      x: (width - textWidth) / 2,   // TRUE CENTER
+      y: height / 2,
+      size: fontSize,
+      font,
+      rotate: PDFLib.degrees(45),
+      opacity: 0.25,
+      color: PDFLib.rgb(0.8, 0.8, 0.8)
+    });
+  });
+
+  const pdfBytes = await pdfDoc.save();
+  const blob = new Blob([pdfBytes], { type: "application/pdf" });
+
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "watermarked.pdf";
+  link.click();
+
+  status.innerText = "Watermark added successfully ✅";
+}
+</script>
+
+</body>
+</html>
